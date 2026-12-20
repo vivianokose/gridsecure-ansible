@@ -1,0 +1,22 @@
+---
+- name: Create the deploy user
+  ansible.builtin.user:
+    name: "{{ deploy_user_name }}"
+    shell: "{{ deploy_user_shell }}"
+    create_home: true
+    state: present
+
+- name: Authorize the deploy key
+  ansible.posix.authorized_key:
+    user: "{{ deploy_user_name }}"
+    key: "{{ lookup('ansible.builtin.file', deploy_user_public_key_file) }}"
+    state: present
+
+- name: Allow only the nginx commands without a password
+  ansible.builtin.copy:
+    content: "{{ deploy_user_name }} ALL=(root) NOPASSWD: {{ deploy_user_sudo_commands | join(', ') }}\n"
+    dest: "/etc/sudoers.d/{{ deploy_user_name }}"
+    owner: root
+    group: root
+    mode: "0440"
+    validate: /usr/sbin/visudo -cf %s

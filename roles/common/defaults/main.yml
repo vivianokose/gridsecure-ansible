@@ -1,0 +1,9 @@
+---
+common_baseline_packages:
+  - curl
+  - vim
+  - htop
+  - unzip
+common_timezone: Etc/UTC
+common_company_name: Company
+common_env_name: unset

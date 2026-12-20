@@ -1,0 +1,14 @@
+---
+- name: Configure every GridSecure server
+  hosts: all
+  become: true
+  roles:
+    - common
+    - deploy_user
+
+- name: Configure the web servers
+  hosts: webservers
+  become: true
+  roles:
+    - nginx
+    - firewall

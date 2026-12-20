@@ -1,0 +1,6 @@
+---
+nginx_package_state: present
+nginx_worker_processes: auto
+nginx_worker_connections: 1024
+nginx_web_root: /var/www/gridsecure
+nginx_site_title: Web server
