@@ -1,0 +1,37 @@
+---
+- name: Install nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: "{{ nginx_package_state }}"
+
+- name: Create the web root
+  ansible.builtin.file:
+    path: "{{ nginx_web_root }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Install nginx config, checked before it goes live
+  ansible.builtin.template:
+    src: nginx.conf.j2
+    dest: /etc/nginx/nginx.conf
+    owner: root
+    group: root
+    mode: "0644"
+    validate: /usr/sbin/nginx -t -c %s
+  notify: Reload nginx
+
+- name: Install the home page
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "{{ nginx_web_root }}/index.html"
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Start nginx and enable it at boot
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true
