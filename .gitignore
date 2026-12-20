@@ -1,0 +1,20 @@
+# secrets and keys: never commit these
+*.pem
+*.key
+id_ed25519*
+.vault_pass
+.vault_pass.txt
+*.vault_pass
+
+# terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+
+# ansible and python
+*.retry
+.ansible/
+__pycache__/
+.venv/
